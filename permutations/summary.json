@@ -1,0 +1,182 @@
+{
+  "easy": {
+    "forward_4exc": {
+      "total_targets": 49,
+      "inter_shell_crossings": 4,
+      "crossing_leg_indices": [
+        2,
+        20,
+        23,
+        45
+      ],
+      "max_normal_delta_inc_deg": 5.980901419071586,
+      "mean_normal_delta_inc_deg": 4.253181020427695,
+      "max_crossing_delta_inc_deg": 4.128608222068237,
+      "total_surrogate_plane_dv_m_s": 2023.6932512086444
+    },
+    "reverse_4exc": {
+      "total_targets": 49,
+      "inter_shell_crossings": 4,
+      "crossing_leg_indices": [
+        2,
+        24,
+        27,
+        45
+      ],
+      "max_normal_delta_inc_deg": 5.980901419071586,
+      "mean_normal_delta_inc_deg": 4.228571670292437,
+      "max_crossing_delta_inc_deg": 4.128608222068237,
+      "total_surrogate_plane_dv_m_s": 2021.2580386541265
+    },
+    "highstart_5exc": {
+      "total_targets": 49,
+      "inter_shell_crossings": 5,
+      "crossing_leg_indices": [
+        0,
+        3,
+        20,
+        23,
+        45
+      ],
+      "max_normal_delta_inc_deg": 5.980901419071586,
+      "mean_normal_delta_inc_deg": 4.314654403673062,
+      "max_crossing_delta_inc_deg": 4.128608222068237,
+      "total_surrogate_plane_dv_m_s": 1999.1247829939668
+    },
+    "best_multistart": {
+      "total_targets": 49,
+      "inter_shell_crossings": 4,
+      "crossing_leg_indices": [
+        2,
+        20,
+        23,
+        45
+      ],
+      "max_normal_delta_inc_deg": 5.980901419071586,
+      "mean_normal_delta_inc_deg": 4.182893184075168,
+      "max_crossing_delta_inc_deg": 4.128608222068237,
+      "total_surrogate_plane_dv_m_s": 1984.3552739582044
+    },
+    "elapsed_seconds": 0.05212879180908203
+  },
+  "medium": {
+    "forward_4exc": {
+      "total_targets": 181,
+      "inter_shell_crossings": 4,
+      "crossing_leg_indices": [
+        19,
+        76,
+        96,
+        160
+      ],
+      "max_normal_delta_inc_deg": 3.069643790063168,
+      "mean_normal_delta_inc_deg": 1.4871998068282224,
+      "max_crossing_delta_inc_deg": 1.8612295401501435,
+      "total_surrogate_plane_dv_m_s": 3451.5999972127643
+    },
+    "reverse_4exc": {
+      "total_targets": 181,
+      "inter_shell_crossings": 4,
+      "crossing_leg_indices": [
+        19,
+        83,
+        103,
+        160
+      ],
+      "max_normal_delta_inc_deg": 3.069643790063168,
+      "mean_normal_delta_inc_deg": 1.4924496061629626,
+      "max_crossing_delta_inc_deg": 0.5720588243502647,
+      "total_surrogate_plane_dv_m_s": 3445.1448770337356
+    },
+    "highstart_5exc": {
+      "total_targets": 181,
+      "inter_shell_crossings": 5,
+      "crossing_leg_indices": [
+        0,
+        20,
+        76,
+        96,
+        160
+      ],
+      "max_normal_delta_inc_deg": 3.069643790063168,
+      "mean_normal_delta_inc_deg": 1.4882992625104874,
+      "max_crossing_delta_inc_deg": 1.8972546503281538,
+      "total_surrogate_plane_dv_m_s": 3429.8823357039323
+    },
+    "best_multistart": {
+      "total_targets": 181,
+      "inter_shell_crossings": 4,
+      "crossing_leg_indices": [
+        19,
+        76,
+        96,
+        160
+      ],
+      "max_normal_delta_inc_deg": 3.069643790063168,
+      "mean_normal_delta_inc_deg": 1.477623817842389,
+      "max_crossing_delta_inc_deg": 0.1351234443189071,
+      "total_surrogate_plane_dv_m_s": 3390.338508047825
+    },
+    "elapsed_seconds": 0.27745556831359863
+  },
+  "hard": {
+    "forward_4exc": {
+      "total_targets": 1051,
+      "inter_shell_crossings": 4,
+      "crossing_leg_indices": [
+        149,
+        455,
+        605,
+        900
+      ],
+      "max_normal_delta_inc_deg": 3.4615993475709104,
+      "mean_normal_delta_inc_deg": 0.6927949793438096,
+      "max_crossing_delta_inc_deg": 2.0497364866899184,
+      "total_surrogate_plane_dv_m_s": 13025.088230426392
+    },
+    "reverse_4exc": {
+      "total_targets": 1051,
+      "inter_shell_crossings": 4,
+      "crossing_leg_indices": [
+        149,
+        444,
+        594,
+        900
+      ],
+      "max_normal_delta_inc_deg": 3.4615993475709104,
+      "mean_normal_delta_inc_deg": 0.6931644248593661,
+      "max_crossing_delta_inc_deg": 1.0979786179657935,
+      "total_surrogate_plane_dv_m_s": 13003.209536778468
+    },
+    "highstart_5exc": {
+      "total_targets": 1051,
+      "inter_shell_crossings": 5,
+      "crossing_leg_indices": [
+        0,
+        150,
+        455,
+        605,
+        900
+      ],
+      "max_normal_delta_inc_deg": 3.4615993475709104,
+      "mean_normal_delta_inc_deg": 0.6945705461284044,
+      "max_crossing_delta_inc_deg": 1.3114523791912234,
+      "total_surrogate_plane_dv_m_s": 13018.539682324512
+    },
+    "best_multistart": {
+      "total_targets": 1051,
+      "inter_shell_crossings": 4,
+      "crossing_leg_indices": [
+        149,
+        455,
+        605,
+        900
+      ],
+      "max_normal_delta_inc_deg": 3.4615993475709104,
+      "mean_normal_delta_inc_deg": 0.6923169533389457,
+      "max_crossing_delta_inc_deg": 1.3114523791912234,
+      "total_surrogate_plane_dv_m_s": 12993.27520538223
+    },
+    "elapsed_seconds": 132.63105750083923
+  }
+}

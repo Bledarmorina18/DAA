@@ -1,0 +1,8 @@
+numpy>=1.24
+# ESA's evaluator requires pykep 2.x; install it from a compatible conda
+# channel/build because a pip wheel may not be available for your platform.
+pykep>=2.6,<3
+pygmo>=2.19
+numba>=0.58
+scipy>=1.10
+matplotlib>=3.7
