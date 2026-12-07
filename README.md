@@ -56,7 +56,7 @@ Në vend të renditjes statike sipas inklinimit (që shkakton pritje të gjata o
 
 ```powershell
 cd C:\Users\Useri\Downloads\DAA-main\DAA-main
-$env:PATH = "C:\Users\**Useri**\miniforge3\envs\spoc4;C:\Users\Useri\miniforge3\envs\spoc4\Library\bin;C:\Users\Useri\miniforge3\envs\spoc4\Scripts;" + $env:PATH
+$env:PATH = "C:\Users\`Useri`\miniforge3\envs\spoc4;C:\Users\`Useri`\miniforge3\envs\spoc4\Library\bin;C:\Users\`Useri`\miniforge3\envs\spoc4\Scripts;" + $env:PATH
 python -u verify_all_champions.py
 python -u package_official_submissions.py
 ---
