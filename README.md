@@ -73,7 +73,7 @@ DAA-main/
     ├── easy_submission.txt             # Skedari zyrtar për ngarkim në ESA Optimize (Easy)
     ├── medium_submission.txt           # Skedari zyrtar për ngarkim në ESA Optimize (Medium)
     └── hard_submission.txt             # Skedari zyrtar për ngarkim në ESA Optimize (Hard)
-
+---
 ## ⚙️ Udhëzime të Plota për Ekzekutim (Windows PowerShell)
 
 ### Hapi 1: Hyr në folderin e projektit
