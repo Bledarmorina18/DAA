@@ -55,8 +55,8 @@ Në vend të renditjes statike sipas inklinimit (që shkakton pritje të gjata o
 > **Shënim:** Rruga te komanda `cd` mund të ndryshojë varësisht se ku e ke të ruajtur folderin `DAA-main` në kompjuterin tënd. Gjithashtu edhe path varet nga pajisja juaj
 
 ```powershell
-cd C:\Users\Bledar\Downloads\DAA-main\DAA-main
-$env:PATH = "C:\Users\Bledar\miniforge3\envs\spoc4;C:\Users\Bledar\miniforge3\envs\spoc4\Library\bin;C:\Users\Bledar\miniforge3\envs\spoc4\Scripts;" + $env:PATH
+cd C:\Users\Useri\Downloads\DAA-main\DAA-main
+$env:PATH = "C:\Users\Useri\miniforge3\envs\spoc4;C:\Users\Useri\miniforge3\envs\spoc4\Library\bin;C:\Users\Useri\miniforge3\envs\spoc4\Scripts;" + $env:PATH
 python -u verify_all_champions.py
 python -u package_official_submissions.py
 ---
