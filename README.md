@@ -50,11 +50,15 @@ Në vend të renditjes statike sipas inklinimit (që shkakton pritje të gjata o
 * **1 Super-Kërcim Kirurgjikal (`podium_hard_surgical.py` / `relieve_*_bottleneck.py`):** Përjashtimi i 5-të ($\Delta V \approx 599.9\text{ m/s}$) vendoset dinamikisht në segmentin me koston më të lartë kohore (`wait + tof`).
 * **Windowed Or-opt & Simulated Annealing (`optimize_easy_windowed_oropt.py`, `podium_medium_ils.py`, `podium_hard_push.py`):** Ngjeshin boshllëqet kohore në kufirin e saktë $\Delta V = 100.00\text{ m/s}$ duke përdorur zgjidhësin multi-rev Lambert me Numba (`src/`).
   
+## ⚙️ Ekzekutimi (Windows PowerShell)
+
+> **Shënim:** Rruga te komanda `cd` mund të ndryshojë varësisht se ku e ke të ruajtur folderin `DAA-main` në kompjuterin tënd.
+
+```powershell
 cd C:\Users\Bledar\Downloads\DAA-main\DAA-main
 $env:PATH = "C:\Users\Bledar\miniforge3\envs\spoc4;C:\Users\Bledar\miniforge3\envs\spoc4\Library\bin;C:\Users\Bledar\miniforge3\envs\spoc4\Scripts;" + $env:PATH
 python -u verify_all_champions.py
 python -u package_official_submissions.py
-
 ---
 
 ## 📂 Struktura e Repository-t
