@@ -49,11 +49,11 @@ Në vend të renditjes statike sipas inklinimit (që shkakton pritje të gjata o
 * **4 Ura Kryesore Ndër-Shtresore:** Lidhin grupet e shtresës së ulët dhe të lartë përgjatë spektrit të inklinimit ($0^\circ \leftrightarrow 180^\circ$).
 * **1 Super-Kërcim Kirurgjikal (`podium_hard_surgical.py` / `relieve_*_bottleneck.py`):** Përjashtimi i 5-të ($\Delta V \approx 599.9\text{ m/s}$) vendoset dinamikisht në segmentin me koston më të lartë kohore (`wait + tof`).
 * **Windowed Or-opt & Simulated Annealing (`optimize_easy_windowed_oropt.py`, `podium_medium_ils.py`, `podium_hard_push.py`):** Ngjeshin boshllëqet kohore në kufirin e saktë $\Delta V = 100.00\text{ m/s}$ duke përdorur zgjidhësin multi-rev Lambert me Numba (`src/`).
-* 
+  
 * cd C:\Users\Bledar\Downloads\DAA-main\DAA-main - varet nga path i ruajtur laptopin tuaj
-$env:PATH = "C:\Users\Bledar\miniforge3\envs\spoc4;C:\Users\Bledar\miniforge3\envs\spoc4\Library\bin;C:\Users\Bledar\miniforge3\envs\spoc4\Scripts;" + $env:PATH
-python -u verify_all_champions.py
-python -u package_official_submissions.py
+* $env:PATH = "C:\Users\Bledar\miniforge3\envs\spoc4;C:\Users\Bledar\miniforge3\envs\spoc4\Library\bin;C:\Users\Bledar\miniforge3\envs\spoc4\Scripts;" + $env:PATH
+*python -u verify_all_champions.py
+*python -u package_official_submissions.py
 
 ---
 
