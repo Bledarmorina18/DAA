@@ -38,4 +38,38 @@ Të tria instancat zyrtare janë verifikuar me **zero shkelje të kufizimeve** p
 Analiza e elementeve Kepleriane $(a, e, i, \Omega, \omega, M_0)$ tregon se objektivat janë të organizuara në **dy shtresa orbitale**:
 * **Shtresa e Ulët ($L$):** Gjysmëboshti i madh $a \approx 3,745\text{ km}$ (perioda $\approx 5.7\text{ orë}$). Transferimet brenda shtresës zgjasin **1.2–3.8 orë** me $\Delta V \le 75\text{ m/s}$.
 * **Shtresa e Lartë ($H$):** Gjysmëboshti i madh $a \approx 15,000\text{ km}$ (perioda $\approx 45.7\text{ orë}$). Transferimet brenda shtresës zgjasin **6.0–10.5 orë** me $\Delta V \le 85\text{ m/s}$.
-* **Urat Hohmann Ndër-Shtresore
+* **Urat Hohmann Ndër-Shtresore:** Kalimi mes shtresës $L$ dhe $H$ kërkon $\Delta V \approx 513.73\text{ m/s}$ dhe konsumon 1 nga 5 përjashtimet e lejuara ($\le 600\text{ m/s}$).
+
+### 2. Stratified Forward Wave Surfing
+Në vend të renditjes statike sipas inklinimit (që shkakton pritje të gjata orbitale), algoritmi lundron përpara mbi gjatësinë e vërtetë orbitale ($\lambda = \Omega + \omega + M$):
+* Kap **8 deri në 20 objektiva brenda një rrotullimi të vetëm** duke zgjedhur gjithmonë objektiva të pozicionuar $+15^\circ \text{ deri } +110^\circ$ përpara në fazë (`wait ≈ 0`).
+* Kombinon lëvizjen përpara në fazë me **ndryshim të vazhdueshëm të inklinimit** ($\vert{}\Delta i\vert{} \le 3.4^\circ$ për hap), duke eliminuar bllokimet e shkallëve të inklinimit.
+
+### 3. Përdorimi Strategjik i `5 / 5` Exceptions & Kërkimi Lokal
+* **4 Ura Kryesore Ndër-Shtresore:** Lidhin grupet e shtresës së ulët dhe të lartë përgjatë spektrit të inklinimit ($0^\circ \leftrightarrow 180^\circ$).
+* **1 Super-Kërcim Kirurgjikal (`podium_hard_surgical.py` / `relieve_*_bottleneck.py`):** Përjashtimi i 5-të ($\Delta V \approx 599.9\text{ m/s}$) vendoset dinamikisht në segmentin me koston më të lartë kohore (`wait + tof`).
+* **Windowed Or-opt & Simulated Annealing (`optimize_easy_windowed_oropt.py`, `podium_medium_ils.py`, `podium_hard_push.py`):** Ngjeshin boshllëqet kohore në kufirin e saktë $\Delta V = 100.00\text{ m/s}$ duke përdorur zgjidhësin multi-rev Lambert me Numba (`src/`).
+
+---
+
+## 📂 Struktura e Repository-t
+
+```text
+DAA-main/
+├── README.md                           # Dokumentacioni kryesor i projektit
+├── ASTRODYNAMICS_GUIDE.md              # Analiza fizike e shtresave orbitale dhe Hohmann transfers
+├── requirements.txt                    # Libraritë e nevojshme Python (numpy, numba, scipy, pykep)
+├── main.py                             # Pika hyrëse dhe vlerësuesi bazë i problemit
+├── verify_all_champions.py             # Validatori zyrtar për verifikimin e zgjidhjeve kampion
+├── package_official_submissions.py     # Gjeneron skedarët zyrtarë .txt për ESA Optimize
+├── summarize_results.py                # Përmbledhja e metrikave të performancës
+├── src/                                # Modulet bazë (Lambert solver, fizika dhe optimizuesit)
+├── problems/                           # Të dhënat e instancave zyrtare (small, medium, large)
+├── permutations/                       # Renditjet e gjeneruara të objektivave
+└── results/
+    ├── easy_best.json                  # Zgjidhja kampion për Easy (111.76 ditë)
+    ├── medium_best.json                # Zgjidhja kampion për Medium (182.99 ditë)
+    ├── hard_best.json                  # Zgjidhja kampion për Hard (368.72 ditë)
+    ├── easy_submission.txt             # Skedari zyrtar për ngarkim në ESA Optimize (Easy)
+    ├── medium_submission.txt           # Skedari zyrtar për ngarkim në ESA Optimize (Medium)
+    └── hard_submission.txt             # Skedari zyrtar për ngarkim në ESA Optimize (Hard)
