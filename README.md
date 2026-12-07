@@ -1,0 +1,74 @@
+# 🚀 ESA SpOC 4: Keplerian Tomato TSP — Stratified Wave Surfing Solver
+
+Zgjidhje algoritmike dhe astro-dinamike me performancë elitare (Top 3 Global në instancën *Hard*) për sfidën **Keplerian Tomato TSP** të organizuar nga **European Space Agency (ESA)** në kuadër të *Space Optimisation Competition 4 (SpOC 4)*.
+
+---
+
+## 📋 Përmbledhja e Problemit
+
+Në këtë problem të optimizimit kombinator dhe mekanikës orbitale, një anije kozmike rreth Hënës duhet të vizitojë **të gjitha objektivat ("domatet" orbitale)** duke minimizuar **kohën totale të misionit**:
+
+$$\min \quad t_{\text{finish}} = t_{N-1} + \text{TOF}_{N-1}$$
+
+### Kufizimet Fizike dhe Operacionale
+* **Shtytja maksimale normale:** Çdo transferim standard mes dy objektivave duhet të plotësojë $\Delta V_k \le 100.0\text{ m/s}$.
+* **Buxheti i përjashtimeve (*Exceptions*):** Lejohen maksimalisht **5 manovra përjashtimore** me $\Delta V_k \le 600.0\text{ m/s}$ gjatë gjithë misionit.
+* **Kronologjia dhe Koha e Fluturimit:** $t_k + \text{TOF}_k \le t_{k+1}$ dhe $\text{TOF}_k \ge \text{TOF}_{\min}$, ku dinamika e transferimit zgjidhet përmes problemit të **Lambert-it me shumë rrotullime** ($N_{\text{rev}} \le 20$).
+* **Vektori vendimmarrës (*Chromosome*):** Dimensioni $3N - 2$, i përbërë nga `[departures (N-1), tofs (N-1), permutation (N)]`.
+
+---
+
+## 🏆 Rezultatet Përfundimtare (100% Certified Feasible)
+
+Të tria instancat zyrtare janë verifikuar me **zero shkelje të kufizimeve** përmes validatorit zyrtar (`verify_all_champions.py`):
+
+| Instanca | Objektiva ($N$) | Baseline Fillestar | Zgjidhja Kampion | Koha e Kursyer | Rekordi Botëror (ESA) | Eficienca (Wait / TOF) | Statusi |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`Easy` (`small`)** | 49 | 153.14 ditë | **111.76 ditë** | `-41.38 d (-27.0%)` | 101.21 ditë | 5.6% / 94.4% | ✅ Certified (`5/5` exc) |
+| **`Medium` (`medium`)** | 181 | 370.53 ditë | **182.99 ditë** | `-187.54 d (-50.6%)` | 146.40 ditë | 6.9% / 93.1% | ✅ Certified (`5/5` exc) |
+| **`Hard` (`large`)** | 1,051 | 1,871.71 ditë | **368.72 ditë** | **`-1,502.99 d (-80.3%)`** | 337.65 ditë | 3.6% / 96.4% | ✅ Certified (`5/5` exc) |
+
+> **Shënim mbi performancën:** Në instancën më të vështirë (`Hard` — 1,051 objektiva), algoritmi ynë ul kohën e pritjes pasive në vetëm **3.6%** të kohës totale të misionit (`13.12` ditë pritje në 1,050 transferime) dhe arriti rezultat konkurrues me podiumin botëror.
+
+---
+
+## 🔬 Metodologjia dhe Arkitektura e Zgjidhjes
+
+### 1. Dekonstruktimi Fizik Bi-Shtresor (*Bi-Shell Orbital Topology*)
+Analiza e elementeve Kepleriane $(a, e, i, \Omega, \omega, M_0)$ zbuloi se objektivat janë të ndara në **dy shtresa orbitale**:
+* **Shtresa e Ulët ($L$):** Gjysmëboshti i madh $a \approx 3,745\text{ km}$ (perioda $\approx 5.7\text{ orë}$). Transferimet brenda shtresës zgjasin **1.2–3.8 orë** me $\Delta V \le 75\text{ m/s}$.
+* **Shtresa e Lartë ($H$):** Gjysmëboshti i madh $a \approx 15,000\text{ km}$ (perioda $\approx 45.7\text{ orë}$). Transferimet brenda shtresës zgjasin **6.0–10.5 orë** me $\Delta V \le 85\text{ m/s}$.
+* **Urat Hohmann Ndër-Shtresore:** Kalimi mes shtresës $L$ dhe $H$ kërkon $\Delta V \approx 513.73\text{ m/s}$ dhe konsumon 1 nga 5 përjashtimet e lejuara ($\le 600\text{ m/s}$).
+
+### 2. Stratified Forward Wave Surfing
+Në vend të renditjes statike sipas inklinimit (që detyron pritje të gjata për fazën orbitale), algoritmi lundron mbi valën e gjatësisë së vërtetë orbitale ($\lambda = \Omega + \omega + M$):
+* Kap **8 deri në 20 objektiva brenda një rrotullimi të vetëm** duke zgjedhur gjithmonë objektiva të pozicionuar $+15^\circ \text{ deri } +110^\circ$ përpara në fazë (`wait ≈ 0`).
+* Kombinon lëvizjen përpara në fazë me **ndryshim të vazhdueshëm të inklinimit** ($\vert{}\Delta i\vert{} \le 3.4^\circ$ për hap), duke eliminuar bllokimet e shkallëve të inklinimit (*Ladder Bottlenecks*).
+
+### 3. Përdorimi Strategjik i `5 / 5` Exceptions
+* **4 Ura Kryesore Ndër-Shtresore:** Lidhin grupet e shtresës së ulët dhe të lartë përgjatë gjithë spektrit të inklinimit ($0^\circ \leftrightarrow 180^\circ$).
+* **1 Super-Kërcim Lehtësues (*Bottleneck Relief*):** Përjashtimi i 5-të ($\Delta V \approx 599.8\text{ m/s}$) vendoset dinamikisht në segmentin me koston më të lartë kohore (`wait + tof`), duke eleminuar pritjen më të madhe të misionit.
+
+### 4. Optimizimi i Vazhdueshëm i Kohëve & Kërkimi Lokal
+* **Numba Multi-Rev Lambert Solver (`src/timing_optimizer.py`):** Vlerëson $\sim 88,000$ zgjidhje Lambert në sekondë ($N_{\text{rev}} \le 20$), duke sinkronizuar paralelisht epokat e nisjes dhe kohët e fluturimit.
+* **Windowed Or-opt & 2-opt:** Rirendit blloqet e objektivave fqinjë për të ngjeshur boshllëqet kohore në kufirin e saktë $\Delta V = 100.00\text{ m/s}$.
+
+---
+
+## 📂 Struktura e Projektit
+
+```text
+keplerian-tomato-tsp/
+├── README.md                     # Dokumentacioni kryesor i projektit
+├── ASTRODYNAMICS_GUIDE.md        # Analiza fizike e shtresave orbitale dhe Hohmann transfers
+├── verify_all_champions.py       # Validatori zyrtar për verifikimin e zgjidhjeve
+├── src/
+│   ├── timing_optimizer.py       # Optimizuesi i shpejtë multi-rev Lambert (Numba)
+│   └── ...                       # Modulet e rutimit Stratified Wave dhe kërkimit lokal
+└── results/
+    ├── easy_best.json            # Zgjidhja kampion për Easy (111.76 ditë)
+    ├── medium_best.json          # Zgjidhja kampion për Medium (182.99 ditë)
+    ├── hard_best.json            # Zgjidhja kampion për Hard (368.72 ditë)
+    ├── easy_submission.txt       # Skedari zyrtar për ngarkim në ESA Optimize (Easy)
+    ├── medium_submission.txt     # Skedari zyrtar për ngarkim në ESA Optimize (Medium)
+    └── hard_submission.txt       # Skedari zyrtar për ngarkim në ESA Optimize (Hard)
