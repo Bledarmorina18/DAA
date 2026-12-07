@@ -51,7 +51,13 @@ Në vend të renditjes statike sipas inklinimit (që shkakton pritje të gjata o
 * **Windowed Or-opt & Simulated Annealing (`optimize_easy_windowed_oropt.py`, `podium_medium_ils.py`, `podium_hard_push.py`):** Ngjeshin boshllëqet kohore në kufirin e saktë $\Delta V = 100.00\text{ m/s}$ duke përdorur zgjidhësin multi-rev Lambert me Numba (`src/`).
 
 ---
+## ⚙️ Udhëzime për Ekzekutim dhe Verifikim (Windows PowerShell)
 
+### 1. Hyr në folderin ku ke të ruajtur projektin
+*(Ndrysho rrugën te `cd` sipas vendndodhjes ku e ke projektin në PC)*:
+```powershell
+cd "RRUGA_DERI_TE_FOLDERI_I_PROJEKTIT"
+# Shembull: cd C:\Users\Bledar\Downloads\DAA-main\DAA-main
 ## 📂 Struktura e Repository-t
 
 ```text
