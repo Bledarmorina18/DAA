@@ -52,7 +52,7 @@ Në vend të renditjes statike sipas inklinimit (që shkakton pritje të gjata o
   
 ## ⚙️ Ekzekutimi (Windows PowerShell)
 
-> **Shënim:** Rruga te komanda `cd` mund të ndryshojë varësisht se ku e ke të ruajtur folderin `DAA-main` në kompjuterin tënd.
+> **Shënim:** Rruga te komanda `cd` mund të ndryshojë varësisht se ku e ke të ruajtur folderin `DAA-main` në kompjuterin tënd. Gjithashtu edhe path varet nga pajisja juaj
 
 ```powershell
 cd C:\Users\Bledar\Downloads\DAA-main\DAA-main
